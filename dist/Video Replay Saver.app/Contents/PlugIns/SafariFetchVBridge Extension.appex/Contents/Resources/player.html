@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>영상 재생·저장</title>
+    <link rel="stylesheet" href="player.css" />
+    <script src="vendor/mux-mp4.min.js" defer></script>
+    <script src="player-core.js" defer></script>
+    <script src="capture-transfer.js" defer></script>
+    <script src="player.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">VIDEO REPLAY SAVER</p>
+          <h1 id="title">영상을 준비하고 있습니다</h1>
+        </div>
+        <span id="format" class="format-badge">VIDEO</span>
+      </header>
+
+      <section class="player-shell" aria-label="영상 플레이어">
+        <video id="player" controls playsinline></video>
+        <div id="empty-state">
+          <span class="spinner" aria-hidden="true"></span>
+          <strong>재생 가능한 파일을 만드는 중입니다</strong>
+          <span>페이지를 닫지 마세요.</span>
+        </div>
+      </section>
+
+      <section class="status-card" aria-live="polite">
+        <div class="status-heading">
+          <strong id="status">소스를 확인하는 중입니다…</strong>
+          <span id="progress-label"></span>
+        </div>
+        <progress id="progress" max="1" value="0"></progress>
+        <p id="detail">
+          직접 영상은 파일로 준비하고, HLS는 모든 조각을 순서대로 조합합니다.
+        </p>
+      </section>
+
+      <div class="actions">
+        <button id="download" class="primary" type="button" disabled>
+          영상 저장
+        </button>
+        <button id="retry" type="button" hidden>다시 시도</button>
+      </div>
+
+      <p class="hint">
+        준비가 끝나면 <strong>영상 저장</strong> 버튼을 사용하세요. 저장이
+        시작될 때까지 이 페이지를 닫지 마세요.
+      </p>
+      <iframe
+        id="download-frame"
+        src="download-frame.html"
+        title="Safari 영상 저장 처리"
+        hidden
+      ></iframe>
+    </main>
+  </body>
+</html>

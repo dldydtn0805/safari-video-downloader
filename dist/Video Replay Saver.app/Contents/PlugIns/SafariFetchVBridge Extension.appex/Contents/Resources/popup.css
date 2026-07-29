@@ -1,0 +1,144 @@
+:root {
+  color-scheme: light dark;
+  font:
+    13px -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+body {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 360px;
+  padding: 12px;
+}
+
+header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  font: inherit;
+}
+
+#refresh {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+#status {
+  color: #777;
+  margin: 12px 0 4px;
+}
+
+#media-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.media-details {
+  flex: 1;
+  min-width: 0;
+}
+
+#media-list li {
+  align-items: center;
+  background: color-mix(in srgb, CanvasText 8%, Canvas);
+  border: 0;
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 9px;
+}
+
+.media-name,
+.media-meta,
+.media-url {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-meta {
+  color: #666;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.media-url {
+  color: #777;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.capture-progress {
+  margin-top: 7px;
+}
+
+.capture-progress span {
+  color: #5473c7;
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.capture-progress progress {
+  accent-color: #5473c7;
+  display: block;
+  height: 6px;
+  margin-top: 3px;
+  width: 100%;
+}
+
+.capture-progress[data-state="complete"] span {
+  color: #34855f;
+}
+
+.capture-progress[data-state="complete"] progress {
+  accent-color: #34855f;
+}
+
+.capture-progress[data-state="error"] span {
+  color: #bd453b;
+}
+
+.media-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.action-button,
+.speed-button {
+  border: 1px solid color-mix(in srgb, CanvasText 18%, Canvas);
+  border-radius: 6px;
+  cursor: pointer;
+  flex: 0 0 auto;
+  padding: 6px 8px;
+}
+
+.speed-button {
+  background: #5473c7;
+  border-color: #5473c7;
+  color: #fff;
+  font-weight: 700;
+}
+
+.speed-button[data-active="true"] {
+  background: transparent;
+  color: CanvasText;
+}
+
+.action-button:disabled,
+.speed-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}

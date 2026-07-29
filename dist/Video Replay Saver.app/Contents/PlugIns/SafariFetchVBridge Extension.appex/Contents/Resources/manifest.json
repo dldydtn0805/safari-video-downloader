@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Video Replay Saver",
+  "version": "0.6.5",
+  "description": "Replay and save supported non-DRM videos detected in the current Safari tab.",
+  "permissions": ["activeTab", "scripting", "storage", "tabs", "webRequest"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Video Replay Saver",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": [
+        "vendor/mp4box-browser.min.js",
+        "mse-muxer.js",
+        "page-detector.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["capture-speed.js", "media-detector.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vendor/mp4box-browser.min.js",
+        "mse-muxer.js",
+        "page-detector.js"
+      ],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}
